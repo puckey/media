@@ -153,11 +153,7 @@ open class DemoMediaLibrarySessionCallback(val service: DemoPlaybackService) :
     pageSize: Int,
     params: MediaLibraryService.LibraryParams?,
   ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
-    val children = MediaItemTree.getChildren(parentId)
-    if (children.isNotEmpty()) {
-      return Futures.immediateFuture(LibraryResult.ofItemList(children, params))
-    }
-    return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_BAD_VALUE))
+    return Futures.immediateFuture(LibraryResult.ofError(SessionError(SessionError.ERROR_UNKNOWN, "Something went wrong")))
   }
 
   override fun onAddMediaItems(

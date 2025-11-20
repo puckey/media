@@ -155,6 +155,7 @@ open class DemoPlaybackService : MediaLibraryService() {
 
     mediaLibrarySession =
       MediaLibrarySession.Builder(this, player, createLibrarySessionCallback())
+        .setLibraryErrorReplicationMode(MediaLibrarySession.LIBRARY_ERROR_REPLICATION_MODE_FATAL)
         .also { builder -> getSingleTopActivity()?.let { builder.setSessionActivity(it) } }
         .build()
         .also { mediaLibrarySession ->
